@@ -264,12 +264,12 @@ dialog[open]{animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
   .three #photos li{min-height:140svh;justify-content:center!important;text-align:center}
   .three #photos button{width:100%;text-align:center;padding:34px 24px;margin:0;top:calc(91svh - 236px)}
   .three #photos span{font-size:36px}
-  .three .globe{align-items:flex-end;min-height:128svh;padding-bottom:24px}
+  .three .globe{align-items:flex-start;min-height:118svh;padding:53svh 0 24px}
   .three .g2>div{grid-column:1}
   .three .globe h2{font-size:27px}
   .three .globe .lead{margin-bottom:14px}
   .three .year{margin-top:18px}
-  .three .globe .in{background:linear-gradient(#22040f00,#22040fb3 16%);padding-block:34px 20px}
+  .three .globe .in{background:linear-gradient(#22040f00,#22040fb3 16%,#22040fb3 78%,#22040f00);padding-block:34px 90px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -522,7 +522,7 @@ let last=performance.now();
 const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;paint(t,dt);if(seen)globe(dt);requestAnimationFrame(loop)};
 if(calm){paint(0,0);globe(0)}else requestAnimationFrame(t=>{last=t;loop(t)})};
 const is3=()=>document.documentElement.classList.contains("three");
-if(is3()){$("#turnhint").textContent="Ağacı sürükleyip çevir. ";import("./scene.js?v=2").catch(e=>{console.error(e);$("#turnhint").textContent="";flat()})}else flat();
+if(is3()){$("#turnhint").textContent="Ağacı sürükleyip çevir. ";import("./scene.js?v=3").catch(e=>{console.error(e);$("#turnhint").textContent="";flat()})}else flat();
 
 /* ---- müzik kutusu (Jingle Bells, 1857) ---- */
 let ac,timer,playing=false;

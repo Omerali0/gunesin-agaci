@@ -303,7 +303,7 @@ const keysFor=()=>{const A=W/H2,tall=W<=680,b=bL,o=[];
   o.push(tall?{a:yaw,r:max(15.6/K,6.4/(K*A)),y:6.6,lr:0,ly:3.75,sx:0,sy:-.185,g:0,n:0}:{a:yaw,r:max(10.6/K,11/(K*A)),y:5.7,lr:0,ly:3.75,sx:.2,sy:0,g:0,n:0});
   photos.forEach((p,i)=>{const d=tall?.94/.8/(K*A):max(.94/.56/K,.94/.42/(K*A));o.push({a:b+p.a+peek,r:p.r+d,y:p.y+.12,lr:p.r,ly:p.y,sx:tall?0:(i%2?-.2:.2),sy:tall?.12:0,g:0,n:.45})});
   const e=b+PH[3][0]+1.15+turn;
-  o.push(tall?{a:e,r:19.6/(K*A),y:8,lr:0,ly:1.7,sx:0,sy:.22,g:1,n:1}:{a:e,r:max(21/.8/K,19/.46/(K*A)),y:7.5,lr:0,ly:1.15,sx:-.22,sy:0,g:1,n:1});
+  o.push(tall?{a:e,r:max(19.6/(K*A),21/(.5*K)),y:8,lr:0,ly:1.7,sx:0,sy:.22,g:1,n:1}:{a:e,r:max(21/.8/K,19/.46/(K*A)),y:7.5,lr:0,ly:1.15,sx:-.22,sy:0,g:1,n:1});
   o.push({a:e+.7,r:tall?26:19,y:1.6,lr:0,ly:6.6,sx:0,sy:0,g:0,n:1});
   o.push({...o[0],a:b+TAU+PH[0][0]+turn,r:o[0].r*(tall?1:1.22),sx:0,sy:tall?-.185:-.13,g:0,n:.25});return o};
 let turn=0,introE=calm?1:0;
@@ -316,7 +316,7 @@ let pose=null;
 const FLY=2,go=i=>{fly={f:{...pose},t:0,i};html.classList.remove("land");html.classList.add("fly")};
 document.addEventListener("click",e=>{const l=e.target.closest?.('a[href^="#"]'),i=l&&{"#agac":0,"#kareler":1,"#kure":5,"#notlar":6}[l.getAttribute("href")];if(i==null||calm||!html.classList.contains("three"))return;e.preventDefault();if(!fly)go(i)});
 const rig=(dt,t)=>{
-  if(fly&&!fly.j){path=fly.i;pathV=0;if(fly.t>.32){const q=stops[fly.i];scrollTo({top:fly.i===6?q[0]:(q[0]+q[1])/2,behavior:"instant"});fly.j=1}}
+  if(fly&&!fly.j){path=fly.i;pathV=0;if(fly.t>.32){const q=stops[fly.i];scrollTo({top:fly.i===6||(fly.i===5&&W<=680)?q[0]:(q[0]+q[1])/2,behavior:"instant"});fly.j=1}}
   else{const to=where();if(calm)path=to;else{const w=7.5,x=path-to,e=exp(-w*dt),n=(pathV+w*x)*dt;pathV=(pathV-w*n)*e;path=to+(x+n)*e;if(abs(path-to)<.0004&&abs(pathV)<.001){path=to;pathV=0}}}
   if(path<.02&&!fly)bL=nearest(PH[0][0],yaw)-PH[0][0];if(path>=5)turn-=TAU*Math.round(turn/TAU);
   const o=poseAt(path);
